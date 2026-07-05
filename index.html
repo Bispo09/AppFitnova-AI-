@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>FitNova AI · App Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <style>
+        /* ===== RESET E BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background: #0b0d15;
+            color: #eaeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .app-container {
+            max-width: 420px;
+            width: 100%;
+            background: #10131f;
+            border-radius: 42px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(90, 200, 250, 0.1);
+            padding: 20px 16px 24px;
+            border: 1px solid rgba(0, 255, 200, 0.08);
+            position: relative;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7, #06b6d4, #22d3a7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .badge-ai {
+            background: #1f2a44;
+            border-radius: 40px;
+            padding: 2px 8px;
+            font-size: 8px;
+            color: #93c5fd;
+            display: inline-block;
+            border: 1px solid #4f7eff;
+        }
+        .badge-guide {
+            background: linear-gradient(135deg, #22d3a7, #06b6d4);
+            border-radius: 40px;
+            padding: 2px 8px;
+            font-size: 7px;
+            color: #fff;
+            display: inline-block;
+            border: none;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .logo span {
+            font-size: 12px;
+            font-weight: 400;
+            color: #7b8c9e;
+            display: block;
+            margin-top: -2px;
+        }
+        .header-actions i {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-left: 12px;
+            transition: 0.2s;
+            background: #1e2337;
+            padding: 6px;
+            border-radius: 50%;
+            width: 32px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .header-actions i:hover {
+            color: #22d3a7;
+            background: #2a3150;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #1f2a44;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+        .bottom-nav.hidden {
+            display: none;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #64748b;
+            font-size: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 2px 4px;
+            flex: 1;
+            min-width: 38px;
+        }
+        .nav-item i {
+            font-size: 16px;
+            margin-bottom: 1px;
+        }
+        .nav-item.active {
+            color: #22d3a7;
+        }
+        .nav-item.active i {
+            text-shadow: 0 0 12px #22d3a7;
+        }
+        .nav-item.premium-nav {
+            color: #8b5cf6;
+        }
+        .nav-item.premium-nav.active {
+            color: #a78bfa;
+        }
+        .nav-item.premium-nav.active i {
+            text-shadow: 0 0 12px #8b5cf6;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: #e2eaf5;
+            padding: 10px 20px;
+            border-radius: 60px;
+            border: 1px solid #4f7eff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            font-size: 12px;
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(8px);
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast i {
+            color: #22d3a7;
+            margin-right: 6px;
+        }
+        .btn-action {
+            background: #1f2a44;
+            border: 1px solid #4f7eff;
+            color: #93c5fd;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 11px;
+        }
+        .btn-action:hover {
+            background: #2d3f66;
+            transform: scale(1.02);
+        }
+        .btn-action i {
+            margin-right: 4px;
+        }
+        .btn-premium {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-radius: 60px;
+            padding: 10px 14px;
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 12px;
+        }
+        .btn-premium:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .btn-premium i {
+            color: #fcd34d;
+        }
+        .btn-premium-outline {
+            background: transparent;
+            border: 2px solid #8b5cf6;
+            border-radius: 60px;
+            padding: 8px 14px;
+            text-align: center;
+            font-weight: 600;
+            color: #a78bfa;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 11px;
+        }
+        .btn-premium-outline:hover {
+            background: rgba(139, 92, 246, 0.15);
+            transform: scale(1.02);
+        }
+        .card {
+            background: #151c2b;
+            border-radius: 20px;
+            padding: 14px;
+            border: 1px solid #252f49;
+            margin-bottom: 10px;
+        }
+        .card h5 {
+            color: #b7d0f0;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .card p {
+            color: #7d8da3;
+            font-size: 12px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .welcome-card {
+            background: linear-gradient(145deg, #181e30, #111624);
+            border-radius: 28px;
+            padding: 16px 14px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(100, 200, 255, 0.08);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+        .welcome-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .greeting h3 {
+            font-weight: 500;
+            font-size: 14px;
+            color: #ccd7e6;
+        }
+        .greeting h2 {
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .ai-badge {
+            background: #1e2a4a;
+            padding: 4px 10px 4px 8px;
+            border-radius: 60px;
+            border: 1px solid #4f7eff;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #a5d8ff;
+            box-shadow: 0 0 12px rgba(0, 180, 255, 0.15);
+            cursor: pointer;
+        }
+        .ai-badge i {
+            color: #22d3a7;
+        }
+        .stats-mini {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: #1b2238;
+            border-radius: 40px;
+            padding: 4px 12px 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            border: 1px solid #2d3a5a;
+            cursor: pointer;
+        }
+        .stat-item i {
+            color: #38bdf8;
+        }
+        .stat-item strong {
+            color: white;
+            font-weight: 600;
+        }
+        .feature-card {
+            background: #151c2b;
+            border-radius: 18px;
+            padding: 12px 8px 10px 10px;
+            border: 1px solid #252f49;
+            transition: 0.15s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: #4f8eff;
+            box-shadow: 0 8px 20px rgba(0, 80, 255, 0.15);
+        }
+        .feature-card i {
+            font-size: 18px;
+            background: linear-gradient(135deg, #818cf8, #22d3a7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2px;
+        }
+        .feature-card h5 {
+            font-weight: 600;
+            font-size: 12px;
+            color: #e2eaf5;
+        }
+        .feature-card p {
+            font-size: 9px;
+            color: #7d8da3;
+            margin-top: 1px;
+        }
+        .integration-icons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #11182a;
+            padding: 8px 10px;
+            border-radius: 60px;
+            margin: 8px 0;
+            border: 1px solid #1f2d4a;
+        }
+        .integration-icons i {
+            font-size: 18px;
+            color: #6f8fc0;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .integration-icons i:hover {
+            color: #22d3a7;
+            transform: scale(1.1);
+        }
+        .social-row {
+            display: flex;
+            gap: 10px;
+            background: #11182a;
+            border-radius: 40px;
+            padding: 6px 10px;
+            border: 1px solid #253252;
+            margin: 8px 0;
+            align-items: center;
+            cursor: pointer;
+        }
+        .social-row i {
+            color: #38bdf8;
+        }
+        .social-row span {
+            font-size: 11px;
+            color: #b7d0f0;
+        }
+        .trainer-card {
+            background: linear-gradient(145deg, #111b2e, #0d1422);
+            border-radius: 28px;
+            padding: 10px 12px;
+            margin: 14px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #2d3f66;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+        }
+        .avatar-3d {
+            background: #1b2840;
+            width: 44px;
+            height: 44px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #7dd3fc;
+            border: 2px solid #22d3a7;
+            box-shadow: 0 0 20px rgba(34, 211, 167, 0.2);
+            background-image: radial-gradient(circle at 30% 30%, #2c3f66, #0f1a2e);
+        }
+        .trainer-info h5 {
+            font-weight: 600;
+            font-size: 13px;
+            color: #b7d0f0;
+        }
+        .trainer-info p {
+            font-size: 11px;
+            color: #8ba0c0;
+        }
+        .trainer-info i {
+            color: #22d3a7;
+            margin-right: 4px;
+        }
+        .gamification-row {
+            background: #131b2b;
+            border-radius: 60px;
+            padding: 6px 12px;
+            margin: 10px 0 6px;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #2a3960;
+            cursor: pointer;
+        }
+        .xp-level {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #c4d4f0;
+            font-size: 12px;
+        }
+        .xp-level i {
+            color: #fbbf24;
+        }
+        .medalhas i {
+            color: #f472b6;
+            margin: 0 2px;
+            font-size: 14px;
+        }
+        .chart-mock {
+            background: #0f1625;
+            border-radius: 24px;
+            padding: 12px 8px;
+            margin: 10px 0 8px;
+            border: 1px solid #263458;
+            display: flex;
+            align-items: flex-end;
+            height: 70px;
+            gap: 8px;
+            justify-content: space-around;
+            cursor: pointer;
+        }
+        .bar {
+            flex: 1;
+            background: linear-gradient(0deg, #4f7eff, #22d3a7);
+            min-height: 10px;
+            border-radius: 40px 40px 8px 8px;
+            box-shadow: 0 0 12px rgba(34, 211, 167, 0.2);
+            transition: 0.3s;
+        }
+        .progress-bar {
+            background: #1b2238;
+            height: 4px;
+            border-radius: 10px;
+            margin: 6px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed, #22d3a7);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .sub-nav-premium {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            flex-wrap: nowrap;
+        }
+        .sub-nav-premium button {
+            background: #1b2238;
+            border: 1px solid #2d3a5a;
+            color: #7d8da3;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .sub-nav-premium button:hover {
+            border-color: #4f7eff;
+            color: #b7d0f0;
+        }
+        .sub-nav-premium button.active {
+            background: #2a3150;
+            border-color: #8b5cf6;
+            color: #a78bfa;
+        }
+        .sub-page-premium {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .sub-page-premium.active {
+            display: block;
+        }
+
+        /* ===== LOGIN E CADASTRO ===== */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 4px 0;
+        }
+        .auth-container .auth-tabs {
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #1b2238;
+            border: 1px solid #2d3a5a;
+        }
+        .auth-container .auth-tabs button {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: #7d8da3;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .auth-container .auth-tabs button.active {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: #fff;
+        }
+        .auth-container .auth-tabs button:hover:not(.active) {
+            background: #2a3150;
+            color: #b7d0f0;
+        }
+        .auth-container .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            padding: 4px 0;
+        }
+        .auth-container .auth-form.active {
+            display: flex;
+        }
+        .auth-container .auth-form .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .auth-container .auth-form .campo label {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .auth-container .auth-form .campo input {
+            background: #1b2238;
+            border: 1px solid #2d3a5a;
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #e2eaf5;
+            font-size: 12px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .auth-container .auth-form .campo input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+        .auth-container .auth-form .campo input::placeholder {
+            color: #64748b;
+        }
+        .auth-container .auth-form .campo select {
+            background: #1b2238;
+            border: 1px solid #2d3a5a;
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #e2eaf5;
+            font-size: 12px;
+            outline: none;
+        }
+        .auth-container .auth-form .btn-auth {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border: none;
+            border-radius: 60px;
+            padding: 12px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 4px;
+        }
+        .auth-container .auth-form .btn-auth:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .auth-container .auth-form .btn-auth i {
+            margin-right: 6px;
+        }
+        .auth-container .auth-form .msg-erro {
+            color: #ef4444;
+            font-size: 11px;
+            text-align: center;
+            display: none;
+        }
+        .auth-container .auth-form .msg-sucesso {
+            color: #22d3a7;
+            font-size: 11px;
+            text-align: center;
+            display: none;
+        }
+        .auth-container .auth-form .link-esqueceu {
+            color: #60a5fa;
+            font-size: 11px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .auth-container .auth-form .link-esqueceu:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+
+        /* ===== RECUPERAR SENHA ===== */
+        .auth-container .auth-form .recuperar-box {
+            background: #1b2238;
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid #2d3a5a;
+            margin-top: 4px;
+            display: none;
+        }
+        .auth-container .auth-form .recuperar-box.active {
+            display: block;
+        }
+        .auth-container .auth-form .recuperar-box .recuperar-titulo {
+            color: #b7d0f0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .auth-container .auth-form .recuperar-box .recuperar-desc {
+            color: #7d8da3;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+        .auth-container .auth-form .recuperar-box .btn-enviar {
+            background: #1f2a44;
+            border: 1px solid #4f7eff;
+            color: #93c5fd;
+            padding: 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .auth-container .auth-form .recuperar-box .btn-enviar:hover {
+            background: #2d3f66;
+        }
+        .auth-container .auth-form .recuperar-box .btn-enviar i {
+            margin-right: 6px;
+        }
+        .auth-container .auth-form .recuperar-box .btn-enviar:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .auth-container .auth-form .recuperar-box .btn-voltar {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+        .auth-container .auth-form .recuperar-box .btn-voltar:hover {
+            color: #b7d0f0;
+        }
+        .auth-container .auth-form .recuperar-box .link-cadastro {
+            color: #22d3a7;
+            font-size: 11px;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            margin-top: 6px;
+        }
+        .auth-container .auth-form .recuperar-box .link-cadastro:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== REDEFINIR SENHA ===== */
+        .auth-container .auth-form .redefinir-box {
+            background: #1b2238;
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid #22d3a7;
+            margin-top: 4px;
+            display: none;
+        }
+        .auth-container .auth-form .redefinir-box.active {
+            display: block;
+        }
+        .auth-container .auth-form .redefinir-box .redefinir-titulo {
+            color: #b7d0f0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .auth-container .auth-form .redefinir-box .redefinir-desc {
+            color: #7d8da3;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+        .auth-container .auth-form .redefinir-box .btn-redefinir {
+            background: linear-gradient(135deg, #22d3a7, #06b6d4);
+            border: none;
+            color: #0b0d15;
+            padding: 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+            width: 100%;
+            font-weight: 600;
+        }
+        .auth-container .auth-form .redefinir-box .btn-redefinir:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .auth-container .auth-form .redefinir-box .btn-redefinir i {
+            margin-right: 6px;
+        }
+        .auth-container .auth-form .redefinir-box .btn-redefinir:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== PERFIL DO USUÁRIO ===== */
+        .perfil-container {
+            padding: 4px 0;
+        }
+        .perfil-container .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(145deg, #1a1040, #0d0a2a);
+            border-radius: 24px;
+            padding: 16px;
+            border: 1px solid #8b5cf6;
+            margin-bottom: 12px;
+        }
+        .perfil-container .perfil-header .avatar-perfil {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #22d3a7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #fff;
+            border: 3px solid #8b5cf6;
+            flex-shrink: 0;
+        }
+        .perfil-container .perfil-header .info-perfil .nome {
+            font-size: 18px;
+            font-weight: 700;
+            color: #b7d0f0;
+        }
+        .perfil-container .perfil-header .info-perfil .email {
+            font-size: 12px;
+            color: #7d8da3;
+        }
+        .perfil-container .perfil-header .info-perfil .membro {
+            font-size: 10px;
+            color: #22d3a7;
+            margin-top: 2px;
+            display: inline-block;
+            background: rgba(34, 211, 167, 0.1);
+            padding: 2px 10px;
+            border-radius: 30px;
+        }
+        .perfil-container .perfil-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .perfil-container .perfil-stats .stat-card {
+            background: #151c2b;
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #252f49;
+        }
+        .perfil-container .perfil-stats .stat-card .valor {
+            font-size: 18px;
+            font-weight: 700;
+            color: #22d3a7;
+        }
+        .perfil-container .perfil-stats .stat-card .label {
+            font-size: 9px;
+            color: #7d8da3;
+            margin-top: 2px;
+        }
+        .perfil-container .perfil-dados {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .perfil-container .perfil-dados .dado {
+            background: #151c2b;
+            border-radius: 14px;
+            padding: 10px 12px;
+            border: 1px solid #252f49;
+        }
+        .perfil-container .perfil-dados .dado .label {
+            font-size: 9px;
+            color: #7d8da3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .perfil-container .perfil-dados .dado .valor {
+            font-size: 13px;
+            color: #b7d0f0;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .perfil-container .perfil-historico {
+            margin-top: 10px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .perfil-container .perfil-historico .historico-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #1f2a44;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .perfil-container .perfil-historico .historico-item .data {
+            color: #7d8da3;
+        }
+        .perfil-container .perfil-historico .historico-item .treino {
+            color: #b7d0f0;
+        }
+        .perfil-container .perfil-historico .historico-item .xp {
+            color: #fbbf24;
+        }
+        .perfil-container .btn-sair {
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid #ef4444;
+            border-radius: 60px;
+            padding: 10px;
+            color: #ef4444;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        .perfil-container .btn-sair:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* ===== GUIAS DE EXERCÍCIOS ===== */
+        .guia-container {
+            background: #0a0a14;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 8px 0;
+            border: 1px solid #2d3a5a;
+            position: relative;
+        }
+        .guia-container .guia-header {
+            background: linear-gradient(135deg, #1a1040, #0a0a14);
+            padding: 14px 16px;
+            border-bottom: 1px solid #2d3a5a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .guia-container .guia-header .icone-exercicio {
+            font-size: 28px;
+            color: #a78bfa;
+        }
+        .guia-container .guia-header .titulo-exercicio {
+            color: #b7d0f0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .guia-container .guia-header .badge-guide {
+            margin-left: auto;
+        }
+        .guia-container .guia-body {
+            padding: 14px 16px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .guia-container .guia-body .passo {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+        }
+        .guia-container .guia-body .passo .numero {
+            background: linear-gradient(135deg, #7c3aed, #22d3a7);
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .guia-container .guia-body .passo .texto {
+            color: #c4d4f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .guia-container .guia-body .dica {
+            background: rgba(34, 211, 167, 0.08);
+            border-left: 3px solid #22d3a7;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .guia-container .guia-body .dica .dica-titulo {
+            color: #22d3a7;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .guia-container .guia-body .dica .dica-texto {
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+        .guia-container .guia-body .beneficios {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .guia-container .guia-body .beneficios .beneficio {
+            background: #1b2238;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            color: #7d8da3;
+            border: 1px solid #2d3a5a;
+        }
+        .guia-container .guia-body .beneficios .beneficio i {
+            color: #22d3a7;
+            margin-right: 4px;
+        }
+        .guia-container .guia-footer {
+            padding: 10px 16px;
+            background: #111624;
+            border-top: 1px solid #1f2a44;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .guia-container .guia-footer .duracao {
+            color: #7d8da3;
+            font-size: 10px;
+        }
+        .guia-container .guia-footer .controles {
+            display: flex;
+            gap: 6px;
+        }
+        .guia-container .guia-footer .controles button {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+            padding: 4px;
+        }
+        .guia-container .guia-footer .controles button:hover {
+            color: #22d3a7;
+        }
+
+        /* ===== LISTA DE EXERCÍCIOS ===== */
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .exercise-item {
+            background: #151c2b;
+            padding: 8px 12px;
+            border-radius: 14px;
+            border-left: 3px solid #22d3a7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .exercise-item button {
+            background: #1f2a44;
+            border: none;
+            color: #93c5fd;
+            padding: 3px 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: 0.2s;
+        }
+        .exercise-item button:hover {
+            background: #2d3f66;
+        }
+        .exercise-item .ex-nome {
+            font-size: 11px;
+            color: #b7d0f0;
+        }
+        .exercise-item .ex-guide-btn {
+            background: linear-gradient(135deg, #22d3a7, #06b6d4);
+            border: none;
+            color: #0b0d15;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-size: 8px;
+            cursor: pointer;
+            margin-right: 4px;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+        .exercise-item .ex-guide-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        .exercise-item .ex-guide-btn i {
+            margin-right: 2px;
+        }
+        .exercise-item .ex-acoes {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== OUTROS ===== */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin: 6px 0;
+        }
+        .video-grid .video-card {
+            background: #1b2238;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2d3a5a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .video-grid .video-card:hover {
+            border-color: #22d3a7;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(34, 211, 167, 0.1);
+        }
+        .video-grid .video-card .thumb {
+            height: 70px;
+            background: radial-gradient(circle at center, #1a1040, #0a0a14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #a78bfa;
+            position: relative;
+        }
+        .video-grid .video-card .thumb .play-overlay {
+            position: absolute;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .video-grid .video-card .thumb .badge-guide {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+        }
+        .video-grid .video-card .info {
+            padding: 6px 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .video-grid .video-card .info .nome {
+            font-size: 10px;
+            color: #b7d0f0;
+        }
+        .video-grid .video-card .info .dur {
+            font-size: 8px;
+            color: #7d8da3;
+        }
+
+        .esp-item {
+            background: #1b2238;
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #2d3a5a;
+            transition: 0.2s;
+        }
+        .esp-item:hover {
+            border-color: #4f7eff;
+            transform: scale(1.02);
+        }
+        .esp-item i {
+            font-size: 18px;
+            color: #38bdf8;
+            margin-bottom: 2px;
+        }
+        .esp-item span {
+            font-size: 11px;
+            color: #b7d0f0;
+            display: block;
+        }
+        .esp-item small {
+            font-size: 9px;
+            color: #7d8da3;
+        }
+
+        .refeicao-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .refeicao-card {
+            background: #1b2238;
+            border-radius: 14px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #2d3a5a;
+        }
+        .refeicao-card i {
+            font-size: 16px;
+            margin-bottom: 2px;
+            display: block;
+        }
+        .refeicao-card .nome-ref {
+            font-size: 10px;
+            color: #b7d0f0;
+        }
+        .refeicao-card .cal-ref {
+            font-size: 9px;
+            color: #7d8da3;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin: 4px 0;
+        }
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b2238;
+            padding: 4px 10px;
+            border-radius: 14px;
+            border-left: 3px solid #fbbf24;
+        }
+        .ranking-item .pos {
+            color: #fbbf24;
+            font-weight: 700;
+            width: 18px;
+            font-size: 11px;
+        }
+        .ranking-item .nome {
+            color: #b7d0f0;
+            font-size: 11px;
+            flex: 1;
+        }
+        .ranking-item .xp {
+            color: #7d8da3;
+            font-size: 10px;
+        }
+
+        .missao-item {
+            background: #1b2238;
+            padding: 6px 10px;
+            border-radius: 14px;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #38bdf8;
+        }
+        .missao-item .progresso-missao {
+            font-size: 9px;
+            color: #7d8da3;
+        }
+        .missao-item .xp-missao {
+            color: #fbbf24;
+            font-size: 10px;
+        }
+
+        .medalha-item {
+            display: inline-block;
+            background: #1b2238;
+            padding: 3px 8px;
+            border-radius: 30px;
+            margin: 2px;
+            border: 1px solid #2d3a5a;
+            font-size: 10px;
+            color: #b7d0f0;
+        }
+        .medalha-item i {
+            color: #f472b6;
+            margin-right: 3px;
+        }
+
+        .modal-guia {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-guia.active {
+            display: flex;
+        }
+        .modal-guia .modal-content {
+            max-width: 500px;
+            width: 100%;
+            background: #10131f;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #22d3a7;
+            box-shadow: 0 0 60px rgba(34, 211, 167, 0.1);
+        }
+        .modal-guia .modal-content .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #1b2238;
+            border-bottom: 1px solid #2d3a5a;
+        }
+        .modal-guia .modal-content .modal-header .titulo {
+            color: #b7d0f0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .modal-guia .modal-content .modal-header .fechar {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 0 8px;
+        }
+        .modal-guia .modal-content .modal-header .fechar:hover {
+            color: #ef4444;
+        }
+        .modal-guia .modal-content .modal-body {
+            padding: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .bottom-nav-auth {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #1f2a44;
+        }
+        .bottom-nav-auth.hidden {
+            display: none;
+        }
+        .bottom-nav-auth .nav-item {
+            flex: 0 1 auto;
+            min-width: auto;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.6s ease-in-out infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status-email {
+            background: #0f1625;
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #4f7eff;
+            font-size: 10px;
+            color: #94a3b8;
+            display: none;
+        }
+        .status-email .status-titulo {
+            color: #60a5fa;
+            font-weight: 600;
+        }
+        .status-email .status-detalhe {
+            margin-top: 4px;
+            font-size: 9px;
+            word-break: break-all;
+        }
+
+        .alimento-scanner {
+            display: flex;
+            gap: 4px;
+            margin: 6px 0;
+        }
+        .alimento-scanner input {
+            flex: 1;
+            background: #1b2238;
+            border: 1px solid #2d3a5a;
+            border-radius: 40px;
+            padding: 6px 12px;
+            color: #e2eaf5;
+            outline: none;
+            font-size: 11px;
+        }
+        .alimento-scanner input::placeholder {
+            color: #64748b;
+        }
+
+        .micro-nutri {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .micro-item {
+            background: #1b2238;
+            border-radius: 10px;
+            padding: 4px;
+            text-align: center;
+        }
+        .micro-item .valor {
+            color: #22d3a7;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .micro-item .label {
+            font-size: 8px;
+            color: #7d8da3;
+        }
+
+        .consulta-card {
+            background: #1b2238;
+            border-radius: 14px;
+            padding: 8px 12px;
+            margin: 3px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid #8b5cf6;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+        .consulta-card .horario {
+            color: #a78bfa;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .consulta-card .profissional {
+            color: #b7d0f0;
+            font-size: 11px;
+        }
+        .consulta-card .status-consulta {
+            font-size: 9px;
+            color: #22d3a7;
+        }
+
+        @media (max-width: 450px) {
+            .app-container {
+                padding: 12px;
+            }
+            .bottom-nav {
+                gap: 1px;
+            }
+            .nav-item {
+                font-size: 7px;
+                padding: 2px 3px;
+                min-width: 32px;
+            }
+            .nav-item i {
+                font-size: 13px;
+            }
+            .sub-nav-premium button {
+                font-size: 8px;
+                padding: 3px 7px;
+            }
+            .toast {
+                font-size: 11px;
+                padding: 8px 16px;
+            }
+            .perfil-container .perfil-stats {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .perfil-container .perfil-dados {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Ação concluída</span></div>
+
+        <!-- MODAL GUIA -->
+        <div class="modal-guia" id="modalGuia">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="titulo" id="modalGuiaTitulo">📖 Guia do Exercício</span>
+                    <button class="fechar" onclick="fecharModalGuia()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalGuiaBody"></div>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo">
+                <h1><span class="text-gradient">FitNova AI</span></h1>
+                <span><i class="fas fa-user" style="color:#22d3a7; margin-right:4px;"></i> <span id="headerUserStatus">offline</span></span>
+            </div>
+            <div class="header-actions">
+                <i class="fas fa-bell" onclick="notificacoes()"></i>
+                <i class="fas fa-user-astronaut" onclick="irParaPerfil()"></i>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA LOGIN/CADASTRO ===== -->
+        <div class="page active" id="page-auth">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="active" onclick="trocarAbaAuth('login')" id="tabLogin">Entrar</button>
+                    <button onclick="trocarAbaAuth('cadastro')" id="tabCadastro">Cadastrar</button>
+                </div>
+
+                <!-- FORMULÁRIO DE LOGIN -->
+                <div class="auth-form active" id="formLogin">
+                    <div class="campo">
+                        <label>E-mail</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com">
+                    </div>
+                    <div class="campo">
+                        <label>Senha</label>
+                        <input type="password" id="loginSenha" placeholder="••••••••">
+                    </div>
+                    <div class="msg-erro" id="loginErro">E-mail ou senha incorretos</div>
+
+                    <!-- Link para recuperar senha -->
+                    <div class="link-esqueceu" onclick="mostrarRecuperarSenha()">🔑 Esqueceu sua senha?</div>
+
+                    <!-- Box de recuperação de senha -->
+                    <div class="recuperar-box" id="recuperarBox">
+                        <div class="recuperar-titulo">🔐 Recuperar senha</div>
+                        <div class="recuperar-desc">Digite seu e-mail para receber um link de redefinição de senha.</div>
+                        <div class="campo">
+                            <label>E-mail cadastrado</label>
+                            <input type="email" id="recuperarEmail" placeholder="seu@email.com">
+                        </div>
+                        <div class="msg-erro" id="recuperarErro"></div>
+                        <div class="msg-sucesso" id="recuperarSucesso">📧 Link de recuperação enviado para seu e-mail!</div>
+                        <button class="btn-enviar" id="btnEnviarRecuperacao" onclick="enviarRecuperacao()"><i class="fas fa-envelope"></i> Enviar link</button>
+                        <button class="btn-voltar" onclick="fecharRecuperarSenha()">← Voltar para o login</button>
+                        <span class="link-cadastro" onclick="trocarAbaAuth('cadastro')">📝 Ainda não tem conta? Cadastre-se aqui</span>
+
+                        <!-- Status do e-mail enviado -->
+                        <div class="status-email" id="statusEmail">
+                            <div class="status-titulo"><i class="fas fa-check-circle" style="color:#22d3a7;"></i> E-mail enviado com sucesso!</div>
+                            <div class="status-detalhe" id="statusEmailDetalhe">Verifique sua caixa de entrada.</div>
+                        </div>
+                    </div>
+
+                    <!-- Box de redefinição de senha -->
+                    <div class="redefinir-box" id="redefinirBox">
+                        <div class="redefinir-titulo">🔑 Criar nova senha</div>
+                        <div class="redefinir-desc">Digite sua nova senha para redefinir o acesso.</div>
+                        <div class="campo">
+                            <label>Nova senha</label>
+                            <input type="password" id="novaSenha" placeholder="Mínimo 6 caracteres">
+                        </div>
+                        <div class="campo">
+                            <label>Confirmar nova senha</label>
+                            <input type="password" id="confirmarNovaSenha" placeholder="Digite novamente">
+                        </div>
+                        <div class="msg-erro" id="redefinirErro">As senhas não coincidem ou são inválidas</div>
+                        <button class="btn-redefinir" id="btnRedefinir" onclick="redefinirSenha()"><i class="fas fa-key"></i> Redefinir senha</button>
+                        <button class="btn-voltar" onclick="fecharRedefinirSenha()">← Voltar para o login</button>
+                    </div>
+
+                    <button class="btn-auth" onclick="fazerLogin()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+                    <p style="text-align:center; font-size:11px; color:#64748b; margin-top:4px;">Ainda não tem conta? <span onclick="trocarAbaAuth('cadastro')" style="color:#22d3a7; cursor:pointer;">Cadastre-se</span></p>
+                </div>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+                <div class="auth-form" id="formCadastro">
+                    <div class="campo">
+                        <label>Nome completo</label>
+                        <input type="text" id="cadNome" placeholder="Seu nome">
+                    </div>
+                    <div class="campo">
+                        <label>E-mail</label>
+                        <input type="email" id="cadEmail" placeholder="seu@email.com">
+                    </div>
+                    <div class="campo">
+                        <label>Senha</label>
+                        <input type="password" id="cadSenha" placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <div class="campo">
+                        <label>Confirmar senha</label>
+                        <input type="password" id="cadSenhaConfirm" placeholder="Digite novamente">
+                    </div>
+                    <div class="campo">
+                        <label>Idade</label>
+                        <input type="number" id="cadIdade" placeholder="Ex: 28">
+                    </div>
+                    <div class="campo">
+                        <label>Peso (kg)</label>
+                        <input type="number" id="cadPeso" placeholder="Ex: 78.5">
+                    </div>
+                    <div class="campo">
+                        <label>Altura (cm)</label>
+                        <input type="number" id="cadAltura" placeholder="Ex: 178">
+                    </div>
+                    <div class="campo">
+                        <label>Objetivo</label>
+                        <select id="cadObjetivo">
+                            <option value="Hipertrofia">💪 Hipertrofia</option>
+                            <option value="Emagrecimento">🔥 Emagrecimento</option>
+                            <option value="Resistência">🏃 Resistência</option>
+                            <option value="Flexibilidade">🧘 Flexibilidade</option>
+                        </select>
+                    </div>
+                    <div class="msg-erro" id="cadastroErro"></div>
+                    <button class="btn-auth" onclick="fazerCadastro()"><i class="fas fa-user-plus"></i> Cadastrar</button>
+                    <p style="text-align:center; font-size:11px; color:#64748b; margin-top:4px;">Já tem conta? <span onclick="trocarAbaAuth('login')" style="color:#22d3a7; cursor:pointer;">Faça login</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PÁGINA PERFIL ===== -->
+        <div class="page" id="page-perfil">
+            <h3 style="font-size:16px; margin-bottom:10px;"><i class="fas fa-user-circle" style="color:#22d3a7;"></i> Meu Perfil</h3>
+            <div class="perfil-container" id="perfilContainer"></div>
+        </div>
+
+        <!-- ===== PÁGINA INÍCIO ===== -->
+        <div class="page" id="page-home">
+            <div class="welcome-card">
+                <div class="welcome-row">
+                    <div class="greeting">
+                        <h3>Olá, <span style="color:#b7d0f0;" id="homeNome">Atleta</span></h3>
+                        <h2><span class="text-gradient" id="homeNome2">Renan S.</span></h2>
+                    </div>
+                    <div class="ai-badge" onclick="iaStatus()">
+                        <i class="fas fa-robot"></i> <span id="iaStatusText">IA ativa</span>
+                    </div>
+                </div>
+                <div class="stats-mini">
+                    <span class="stat-item"><i class="fas fa-fire"></i> <strong id="kcalDisplay">1.240</strong> kcal</span>
+                    <span class="stat-item"><i class="fas fa-dumbbell"></i> <strong id="forcaDisplay">78%</strong> força</span>
+                    <span class="stat-item"><i class="fas fa-heartbeat"></i> <strong id="bpmDisplay">132</strong> bpm</span>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin:14px 0 8px;">
+                <h4 style="font-weight:600; font-size:14px; color:#d1dbe8;"><i class="fas fa-microchip" style="color:#38bdf8; margin-right:4px;"></i> IA & treino</h4>
+                <a href="#" style="color:#60a5fa; font-size:11px; text-decoration:none;" onclick="verMais()">ver mais</a>
+            </div>
+            <div class="grid-2col">
+                <div class="feature-card" onclick="abrirAba('page-treinoia')">
+                    <i class="fas fa-brain"></i>
+                    <h5>Treino IA</h5>
+                    <p>5 guias com textos</p>
+                    <span class="badge-guide">📖 Guia</span>
+                </div>
+                <div class="feature-card" onclick="abrirAba('page-avatar')">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h5>Avatar 3D</h5>
+                    <p>4 guias com textos</p>
+                    <span class="badge-guide"><i class="fas fa-book"></i> Guia</span>
+                </div>
+                <div class="feature-card" onclick="abrirAba('page-gamificacao')">
+                    <i class="fas fa-gamepad"></i>
+                    <h5>Gamificação</h5>
+                    <p>Desafios</p>
+                    <span class="badge-ai">🎯 missões</span>
+                </div>
+                <div class="feature-card" onclick="abrirAba('page-nutricaoia')">
+                    <i class="fas fa-apple-alt"></i>
+                    <h5>Nutrição IA</h5>
+                    <p>Receitas</p>
+                    <span class="badge-ai">🍳</span>
+                </div>
+            </div>
+
+            <div class="btn-premium" onclick="abrirAba('page-premium')">
+                <i class="fas fa-gem"></i> FitNova Premium · IA evolução muscular
+                <i class="fas fa-chevron-right" style="font-size:11px;"></i>
+            </div>
+
+            <div class="trainer-card" onclick="abrirAba('page-avatar')">
+                <div class="avatar-3d"><i class="fas fa-robot"></i></div>
+                <div class="trainer-info">
+                    <h5><i class="fas fa-star" style="color:#fbbf24;"></i> Nova · IA coach</h5>
+                    <p><i class="fas fa-book-open"></i> <span id="exerciciosHoje">15</span> guias disponíveis</p>
+                    <p style="font-size:9px; color:#6f8fc0;"><i class="fas fa-play" style="color:#22d3a7;"></i> passo a passo</p>
+                </div>
+                <div style="margin-left:auto; background:#1f2a44; border-radius:30px; padding:3px 8px; border:1px solid #3b6eff; cursor:pointer;" onclick="event.stopPropagation(); abrirAba('page-premium')">
+                    <i class="fas fa-play" style="color:#22d3a7; font-size:11px;"></i> Premium
+                </div>
+            </div>
+
+            <div class="gamification-row" onclick="verConquistas()">
+                <div class="xp-level">
+                    <i class="fas fa-crown"></i> <strong id="nivelDisplay">Nível 14</strong> <span style="color:#7d8da3; margin-left:4px;">· XP <span id="xpDisplay">2.3k</span></span>
+                </div>
+                <div class="medalhas">
+                    <i class="fas fa-medal"></i>
+                    <i class="fas fa-award"></i>
+                    <i class="fas fa-trophy" style="color:#fbbf24;"></i>
+                    <span style="color:#8ba0c0; font-size:10px; margin-left:4px;" id="medalhasCount">+6</span>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin:4px 0 2px;">
+                <span style="font-size:11px; color:#94a3b8;"><i class="fas fa-chart-line" style="color:#38bdf8;"></i> Evolução</span>
+                <span style="font-size:10px; color:#4f7eff; cursor:pointer;" onclick="verGraficoDetalhado()">últimos 30d</span>
+            </div>
+            <div class="chart-mock" onclick="verGraficoDetalhado()">
+                <div class="bar" style="height:70px;"></div>
+                <div class="bar" style="height:40px;"></div>
+                <div class="bar" style="height:90px;"></div>
+                <div class="bar" style="height:50px;"></div>
+                <div class="bar" style="height:80px;"></div>
+                <div class="bar" style="height:30px;"></div>
+            </div>
+
+            <div style="margin-top:6px;">
+                <h4 style="font-weight:600; font-size:13px; color:#d1dbe8; margin-bottom:4px;"><i class="fas fa-sync-alt" style="color:#22d3a7;"></i> Integrações</h4>
+                <div class="integration-icons">
+                    <i class="fab fa-apple" onclick="integracaoApple()"></i>
+                    <i class="fas fa-clock" onclick="integracaoRelogio()"></i>
+                    <i class="fas fa-hourglass-half" onclick="integracaoTempo()"></i>
+                    <i class="fas fa-heart" style="color:#f472b6;" onclick="integracaoCoracao()"></i>
+                    <i class="fas fa-wifi" style="color:#38bdf8;" onclick="integracaoWiFi()"></i>
+                    <i class="fas fa-cloud" style="color:#60a5fa;" onclick="integracaoNuvem()"></i>
+                    <span style="color:#7d8da3; font-size:10px; margin-left:auto;" id="dispositivosConectados">6 disp.</span>
+                </div>
+            </div>
+
+            <div class="social-row" onclick="abrirAba('page-gamificacao')">
+                <i class="fas fa-users"></i>
+                <span><strong>Comunidade</strong> <span id="usuariosOnline">2.4k</span> ativos</span>
+                <span style="margin-left:auto; color:#22d3a7; font-size:10px; cursor:pointer;" onclick="event.stopPropagation(); desafioSemanal()"><i class="fas fa-trophy"></i> desafio</span>
+            </div>
+
+            <div style="display:flex; gap:6px; margin:6px 0 2px; font-size:10px; color:#8ba0c0; flex-wrap:wrap;">
+                <span onclick="abrirAba('page-premium')" style="cursor:pointer;"><i class="fas fa-download" style="color:#4f7eff;"></i> offline</span>
+                <span onclick="abrirAba('page-premium')" style="cursor:pointer;"><i class="fas fa-book" style="color:#22d3a7;"></i> 450+ guias</span>
+                <span onclick="abrirAba('page-premium')" style="cursor:pointer;"><i class="fas fa-chalkboard-teacher" style="color:#22d3a7;"></i> consultoria</span>
+                <span onclick="abrirAba('page-premium')" style="cursor:pointer;"><i class="fas fa-robot" style="color:#60a5fa;"></i> previsão</span>
+            </div>
+        </div>
+
+        <!-- ===== ABA PREMIUM ===== -->
+        <div class="page" id="page-premium">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3 style="font-size:16px;"><i class="fas fa-gem" style="color:#a78bfa;"></i> Premium</h3>
+                <span class="badge-ai"><i class="fas fa-crown"></i> Ativo</span>
+            </div>
+            <div class="sub-nav-premium">
+                <button class="active" data-sub="sub-premium-ia" onclick="abrirSubPremium('sub-premium-ia')"><i class="fas fa-brain"></i> IA</button>
+                <button data-sub="sub-premium-offline" onclick="abrirSubPremium('sub-premium-offline')"><i class="fas fa-download"></i> Offline</button>
+                <button data-sub="sub-premium-consultoria" onclick="abrirSubPremium('sub-premium-consultoria')"><i class="fas fa-chalkboard-teacher"></i> Consult</button>
+                <button data-sub="sub-premium-biblioteca" onclick="abrirSubPremium('sub-premium-biblioteca')"><i class="fas fa-book"></i> Biblioteca</button>
+                <button data-sub="sub-premium-lesao" onclick="abrirSubPremium('sub-premium-lesao')"><i class="fas fa-shield-alt"></i> Lesão</button>
+                <button data-sub="sub-premium-musica" onclick="abrirSubPremium('sub-premium-musica')"><i class="fas fa-music"></i> Música</button>
+            </div>
+            <div class="sub-page-premium active" id="sub-premium-ia">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h5 style="font-size:13px;"><i class="fas fa-robot" style="color:#a78bfa;"></i> IA Evolução Muscular</h5>
+                        <span style="color:#22d3a7; font-size:10px;"><i class="fas fa-circle" style="font-size:5px;"></i> Monitorando</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="premiumProgress" style="width:73%;"></div></div>
+                    <span style="font-size:9px; color:#7d8da3;" id="premiumProgressText">73% de evolução muscular</span>
+                    <button class="btn-premium-outline" style="margin-top:6px; width:100%; padding:6px; font-size:10px;" onclick="simularEvolucaoIA()"><i class="fas fa-sync"></i> Simular evolução</button>
+                </div>
+            </div>
+            <div class="sub-page-premium" id="sub-premium-offline">
+                <div class="card">
+                    <h5 style="font-size:12px;"><i class="fas fa-download" style="color:#22d3a7;"></i> Treinos Offline</h5>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px;">
+                        <div style="background:#1b2238; border-radius:10px; padding:8px; text-align:center; border:1px solid #2d3a5a; cursor:pointer;" onclick="baixarTreino('Hipertrofia')">
+                            <i class="fas fa-dumbbell" style="color:#a78bfa; font-size:14px;"></i>
+                            <p style="font-size:9px; color:#b7d0f0; margin-top:2px;">Hipertrofia</p>
+                            <span style="font-size:7px; color:#22d3a7;">✓ Baixado</span>
+                        </div>
+                        <div style="background:#1b2238; border-radius:10px; padding:8px; text-align:center; border:1px solid #2d3a5a; cursor:pointer;" onclick="baixarTreino('Resistência')">
+                            <i class="fas fa-heart" style="color:#f472b6; font-size:14px;"></i>
+                            <p style="font-size:9px; color:#b7d0f0; margin-top:2px;">Resistência</p>
+                            <span style="font-size:7px; color:#64748b;">⬇ Baixar</span>
+                        </div>
+                    </div>
+                    <button class="btn-premium-outline" style="margin-top:6px; width:100%; padding:6px; font-size:10px;" onclick="baixarTodosTreinos()"><i class="fas fa-cloud-download-alt"></i> Baixar todos</button>
+                </div>
+            </div>
+            <div class="sub-page-premium" id="sub-premium-consultoria">
+                <div class="card">
+                    <h5 style="font-size:12px;"><i class="fas fa-chalkboard-teacher" style="color:#fbbf24;"></i> Consultoria</h5>
+                    <div id="consultasContainer">
+                        <div class="consulta-card">
+                            <div><span class="profissional">👨‍🏫 Carlos Silva - Personal</span></div>
+                            <span class="horario">14:00</span>
+                            <span class="status-consulta">✅ Confirmado</span>
+                        </div>
+                    </div>
+                    <button class="btn-premium-outline" style="margin-top:6px; width:100%; padding:6px; font-size:10px;" onclick="agendarConsulta()"><i class="fas fa-calendar-plus"></i> Agendar</button>
+                </div>
+            </div>
+            <div class="sub-page-premium" id="sub-premium-biblioteca">
+                <div class="card">
+                    <h5 style="font-size:12px;"><i class="fas fa-book" style="color:#22d3a7;"></i> Biblioteca de Guias</h5>
+                    <p style="font-size:10px;">450+ guias de exercícios com texto explicativo</p>
+                    <div class="video-grid">
+                        <div class="video-card" onclick="abrirModalGuia('Supino reto', 'supino')"><div class="thumb"><i class="fas fa-dumbbell"></i><div class="play-overlay"><i class="fas fa-book-open"></i></div><span class="badge-guide">Guia</span></div><div class="info"><span class="nome">Supino reto</span><span class="dur">3:45</span></div></div>
+                        <div class="video-card" onclick="abrirModalGuia('Agachamento', 'agachamento')"><div class="thumb"><i class="fas fa-walking"></i><div class="play-overlay"><i class="fas fa-book-open"></i></div><span class="badge-guide">Guia</span></div><div class="info"><span class="nome">Agachamento</span><span class="dur">4:20</span></div></div>
+                        <div class="video-card" onclick="abrirModalGuia('Rosca direta', 'rosca')"><div class="thumb"><i class="fas fa-hand-rock"></i><div class="play-overlay"><i class="fas fa-book-open"></i></div><span class="badge-guide">Guia</span></div><div class="info"><span class="nome">Rosca direta</span><span class="dur">3:10</span></div></div>
+                        <div class="video-card" onclick="abrirModalGuia('Puxada frontal', 'puxada')"><div class="thumb"><i class="fas fa-arrow-up"></i><div class="play-overlay"><i class="fas fa-book-open"></i></div><span class="badge-guide">Guia</span></div><div class="info"><span class="nome">Puxada frontal</span><span class="dur">4:05</span></div></div>
+                    </div>
+                    <button class="btn-premium-outline" style="margin-top:6px; width:100%; padding:6px; font-size:10px;" onclick="bibliotecaCompleta()"><i class="fas fa-list"></i> Ver completa (450+)</button>
+                </div>
+            </div>
+            <div class="sub-page-premium" id="sub-premium-lesao">
+                <div class="card">
+                    <h5 style="font-size:12px;"><i class="fas fa-shield-alt" style="color:#22d3a7;"></i> Previsão de Lesão</h5>
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#1b2238; border-radius:14px; padding:10px; margin-top:6px;">
+                        <span style="color:#b7d0f0; font-size:12px;">Risco atual:</span>
+                        <span style="color:#22d3a7; font-weight:700; font-size:18px;" id="riscoLesao">BAIXO</span>
+                    </div>
+                    <button class="btn-premium-outline" style="margin-top:6px; width:100%; padding:6px; font-size:10px;" onclick="analisarLesao()"><i class="fas fa-sync"></i> Analisar</button>
+                </div>
+            </div>
+            <div class="sub-page-premium" id="sub-premium-musica">
+                <div class="card">
+                    <h5 style="font-size:12px;"><i class="fas fa-music" style="color:#c084fc;"></i> Música</h5>
+                    <div style="background:#1b2238; border-radius:14px; padding:14px; text-align:center;">
+                        <i class="fas fa-headphones" style="font-size:30px; color:#a78bfa;"></i>
+                        <p style="font-size:14px; color:#b7d0f0; margin-top:2px;" id="musicaAtual">🎵 Energética</p>
+                        <span style="font-size:10px; color:#7d8da3;">BPM: <span id="bpmMusica">145</span></span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; margin-top:6px;">
+                        <button class="btn-premium-outline" style="padding:4px; font-size:9px;" onclick="trocarMusica('Energética', 145)"><i class="fas fa-bolt"></i> Energética</button>
+                        <button class="btn-premium-outline" style="padding:4px; font-size:9px;" onclick="trocarMusica('Relaxante', 80)"><i class="fas fa-leaf"></i> Relaxante</button>
+                        <button class="btn-premium-outline" style="padding:4px; font-size:9px;" onclick="trocarMusica('Motivacional', 130)"><i class="fas fa-star"></i> Motivacional</button>
+                    </div>
+                    <div style="display:flex; gap:4px; margin-top:4px;">
+                        <button class="btn-premium-outline" style="flex:1; padding:4px; font-size:9px;" onclick="musicaPlay()"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn-premium-outline" style="flex:1; padding:4px; font-size:9px;" onclick="musicaPause()"><i class="fas fa-pause"></i> Pause</button>
+                        <button class="btn-premium-outline" style="flex:1; padding:4px; font-size:9px;" onclick="musicaNext()"><i class="fas fa-forward"></i> Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ABA TREINO IA ===== -->
+        <div class="page" id="page-treinoia">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="font-size:16px;"><i class="fas fa-brain" style="color:#22d3a7;"></i> Treino IA</h3>
+                <button class="btn-action" onclick="gerarTreinoIACompleto()"><i class="fas fa-sync"></i> Gerar</button>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-user-cog" style="color:#38bdf8;"></i> Perfil</h5>
+                <p style="font-size:11px;" id="perfilTreinoInfo">Idade: 28 · Peso: 78.5kg · Hipertrofia</p>
+            </div>
+            <div style="background:#1b2238; border-radius:16px; padding:8px 12px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px;">
+                    <span><i class="fas fa-clock" style="color:#38bdf8;"></i> <span id="duracaoTreinoIA">45</span> min</span>
+                    <span><i class="fas fa-fire" style="color:#f472b6;"></i> <span id="caloriasTreinoIA">380</span> kcal</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="treinoIAProgress" style="width:0%;"></div></div>
+                <span style="font-size:9px; color:#94a3b8;" id="progressoTreinoIATexto">0% concluído</span>
+            </div>
+            <div class="guia-container" id="guiaTreino">
+                <div class="guia-header">
+                    <i class="fas fa-dumbbell icone-exercicio"></i>
+                    <span class="titulo-exercicio" id="treinoGuiaTitulo">Supino reto</span>
+                    <span class="badge-guide"><i class="fas fa-book-open"></i> Guia</span>
+                </div>
+                <div class="guia-body" id="treinoGuiaBody"></div>
+                <div class="guia-footer">
+                    <span class="duracao">⏱️ 3:45 min</span>
+                    <div class="controles">
+                        <button onclick="alternarGuia('treino')" id="btnTreinoGuia"><i class="fas fa-pause"></i></button>
+                        <button onclick="reiniciarGuia('treino')"><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="exercise-list" id="exerciseListIA">
+                <div class="exercise-item" data-concluido="false">
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="ex-guide-btn" onclick="trocarGuiaTreino('Supino reto', 'supino')"><i class="fas fa-book-open"></i> Guia</button>
+                        <span class="ex-nome">🏋️ Supino reto</span>
+                    </div>
+                    <div class="ex-acoes">
+                        <button onclick="concluirExercicioIA(this)">Concluir</button>
+                    </div>
+                </div>
+                <div class="exercise-item" data-concluido="false">
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="ex-guide-btn" onclick="trocarGuiaTreino('Corrida leve', 'corrida')"><i class="fas fa-book-open"></i> Guia</button>
+                        <span class="ex-nome">🏃 Corrida leve</span>
+                    </div>
+                    <div class="ex-acoes">
+                        <button onclick="concluirExercicioIA(this)">Concluir</button>
+                    </div>
+                </div>
+                <div class="exercise-item" data-concluido="false">
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="ex-guide-btn" onclick="trocarGuiaTreino('Rosca direta', 'rosca')"><i class="fas fa-book-open"></i> Guia</button>
+                        <span class="ex-nome">💪 Rosca direta</span>
+                    </div>
+                    <div class="ex-acoes">
+                        <button onclick="concluirExercicioIA(this)">Concluir</button>
+                    </div>
+                </div>
+                <div class="exercise-item" data-concluido="false">
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="ex-guide-btn" onclick="trocarGuiaTreino('Agachamento', 'agachamento')"><i class="fas fa-book-open"></i> Guia</button>
+                        <span class="ex-nome">🦵 Agachamento</span>
+                    </div>
+                    <div class="ex-acoes">
+                        <button onclick="concluirExercicioIA(this)">Concluir</button>
+                    </div>
+                </div>
+                <div class="exercise-item" data-concluido="false">
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="ex-guide-btn" onclick="trocarGuiaTreino('Alongamento', 'alongamento')"><i class="fas fa-book-open"></i> Guia</button>
+                        <span class="ex-nome">🧘 Alongamento</span>
+                    </div>
+                    <div class="ex-acoes">
+                        <button onclick="concluirExercicioIA(this)">Concluir</button>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                <button class="btn-action" onclick="reiniciarTreinoIA()"><i class="fas fa-redo"></i> Reiniciar</button>
+                <button class="btn-action" onclick="ajustarIntensidadeIA()"><i class="fas fa-sliders-h"></i> Intensidade</button>
+            </div>
+        </div>
+
+        <!-- ===== ABA AVATAR 3D ===== -->
+        <div class="page" id="page-avatar">
+            <h3 style="font-size:16px; margin-bottom:8px;"><i class="fas fa-vr-cardboard" style="color:#22d3a7;"></i> Avatar 3D</h3>
+            <div class="guia-container">
+                <div class="guia-header">
+                    <i class="fas fa-robot icone-exercicio" style="color:#7dd3fc;"></i>
+                    <span class="titulo-exercicio" id="avatarGuiaTitulo">Supino reto</span>
+                    <span class="badge-guide"><i class="fas fa-book-open"></i> Guia</span>
+                </div>
+                <div class="guia-body" id="avatarGuiaBody"></div>
+                <div class="guia-footer">
+                    <span class="duracao">⏱️ 3:45 min</span>
+                    <div class="controles">
+                        <button onclick="alternarGuia('avatar')" id="btnAvatarGuia"><i class="fas fa-pause"></i></button>
+                        <button onclick="reiniciarGuia('avatar')"><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0;">
+                <div class="esp-item" onclick="trocarGuiaAvatar('Supino reto', 'supino')"><i class="fas fa-dumbbell"></i><span>Supino</span><small>📖 Guia</small></div>
+                <div class="esp-item" onclick="trocarGuiaAvatar('Agachamento', 'agachamento')"><i class="fas fa-walking"></i><span>Agachamento</span><small>📖 Guia</small></div>
+                <div class="esp-item" onclick="trocarGuiaAvatar('Rosca direta', 'rosca')"><i class="fas fa-hand-rock"></i><span>Rosca</span><small>📖 Guia</small></div>
+                <div class="esp-item" onclick="trocarGuiaAvatar('Puxada frontal', 'puxada')"><i class="fas fa-arrow-up"></i><span>Puxada</span><small>📖 Guia</small></div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-camera" style="color:#38bdf8;"></i> Correção de postura</h5>
+                <button class="btn-action" onclick="ativarCamera()"><i class="fas fa-video"></i> Ativar câmera</button>
+                <button class="btn-action" onclick="simularCorrecao()" style="margin-left:4px;"><i class="fas fa-magic"></i> Simular</button>
+            </div>
+        </div>
+
+        <!-- ===== ABA GAMIFICAÇÃO ===== -->
+        <div class="page" id="page-gamificacao">
+            <h3 style="font-size:16px; margin-bottom:8px;"><i class="fas fa-gamepad" style="color:#22d3a7;"></i> Gamificação</h3>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h5 style="font-size:12px;"><i class="fas fa-crown" style="color:#fbbf24;"></i> <span id="nivelGam">Nível 14</span></h5>
+                    <span style="color:#fbbf24; font-size:12px;">XP: <span id="xpGam">2.300</span></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="xpProgressGam" style="width:65%;"></div></div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-trophy" style="color:#f472b6;"></i> Conquistas</h5>
+                <span class="medalha-item"><i class="fas fa-medal"></i> Força máxima</span>
+                <span class="medalha-item"><i class="fas fa-award"></i> Resistência</span>
+                <span class="medalha-item"><i class="fas fa-trophy" style="color:#fbbf24;"></i> Maratona</span>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-tasks" style="color:#38bdf8;"></i> Missões diárias</h5>
+                <div class="missao-item"><span style="font-size:10px;">🔥 Queimar 400 kcal</span> <span class="progresso-missao">280/400</span> <span class="xp-missao">+50 XP</span></div>
+                <div class="missao-item"><span style="font-size:10px;">💪 3 séries de supino</span> <span class="progresso-missao">2/3</span> <span class="xp-missao">+30 XP</span></div>
+                <div class="missao-item"><span style="font-size:10px;">🏃 Correr 2km</span> <span class="progresso-missao">1.2/2km</span> <span class="xp-missao">+40 XP</span></div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-ranking-star" style="color:#fbbf24;"></i> Ranking</h5>
+                <div class="ranking-list">
+                    <div class="ranking-item"><span class="pos">#1</span><span class="nome">Carlos M.</span><span class="xp">2.8k XP</span></div>
+                    <div class="ranking-item"><span class="pos">#2</span><span class="nome">Mariana S.</span><span class="xp">2.5k XP</span></div>
+                    <div class="ranking-item" style="border-left-color:#22d3a7;"><span class="pos">#3</span><span class="nome" style="color:#22d3a7;">Você</span><span class="xp">2.3k XP</span></div>
+                </div>
+            </div>
+            <button class="btn-action" style="width:100%;" onclick="verDesafiosSemanais()"><i class="fas fa-calendar-alt"></i> Desafios semanais</button>
+        </div>
+
+        <!-- ===== ABA NUTRIÇÃO IA ===== -->
+        <div class="page" id="page-nutricaoia">
+            <h3 style="font-size:16px; margin-bottom:8px;"><i class="fas fa-apple-alt" style="color:#22d3a7;"></i> Nutrição IA</h3>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-fire" style="color:#f472b6;"></i> Resumo diário</h5>
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:11px;">
+                    <span>Calorias: <strong id="caloriasNutri">1.240</strong> / 2.000 kcal</span>
+                    <span>Proteínas: <strong id="proteinasNutri">112</strong> / 150g</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="caloriasNutriProgress" style="width:62%;"></div></div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-utensils" style="color:#22d3a7;"></i> Refeições</h5>
+                <div class="refeicao-grid">
+                    <div class="refeicao-card" onclick="showToast('🍳 Café da manhã: Ovos, aveia, banana - 420 kcal')"><i class="fas fa-sun" style="color:#fbbf24;"></i><span class="nome-ref">Café</span><span class="cal-ref">420 kcal</span></div>
+                    <div class="refeicao-card" onclick="showToast('🥗 Almoço: Frango, arroz integral, salada - 580 kcal')"><i class="fas fa-utensil-spoon" style="color:#22d3a7;"></i><span class="nome-ref">Almoço</span><span class="cal-ref">580 kcal</span></div>
+                    <div class="refeicao-card" onclick="showToast('🍎 Lanche: Iogurte, granola, frutas - 180 kcal')"><i class="fas fa-apple-alt" style="color:#f472b6;"></i><span class="nome-ref">Lanche</span><span class="cal-ref">180 kcal</span></div>
+                    <div class="refeicao-card" onclick="showToast('🍽️ Jantar: Salmão, legumes, quinoa - 460 kcal')"><i class="fas fa-moon" style="color:#818cf8;"></i><span class="nome-ref">Jantar</span><span class="cal-ref">460 kcal</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-barcode" style="color:#38bdf8;"></i> Scanner</h5>
+                <div class="alimento-scanner">
+                    <input type="text" id="alimentoInput" placeholder="Digite o código...">
+                    <button class="btn-action" onclick="scannerAlimentoManual()"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="scannerResultado" style="font-size:11px; color:#7d8da3; margin-top:4px;"></div>
+            </div>
+            <div class="card">
+                <h5 style="font-size:12px;"><i class="fas fa-microscope" style="color:#22d3a7;"></i> Micronutrientes</h5>
+                <div class="micro-nutri">
+                    <div class="micro-item"><span class="valor">85%</span><span class="label">Vit. C</span></div>
+                    <div class="micro-item"><span class="valor">62%</span><span class="label">Ferro</span></div>
+                    <div class="micro-item"><span class="valor">94%</span><span class="label">Cálcio</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== NAVEGAÇÃO ===== -->
+        <div class="bottom-nav" id="bottomNav">
+            <button class="nav-item" data-page="page-home" id="navHome"><i class="fas fa-home"></i><span>Início</span></button>
+            <button class="nav-item" data-page="page-treinoia"><i class="fas fa-brain"></i><span>Treino</span></button>
+            <button class="nav-item" data-page="page-avatar"><i class="fas fa-vr-cardboard"></i><span>Avatar</span></button>
+            <button class="nav-item premium-nav" data-page="page-premium"><i class="fas fa-gem"></i><span>Premium</span></button>
+            <button class="nav-item" data-page="page-gamificacao"><i class="fas fa-gamepad"></i><span>Jogos</span></button>
+            <button class="nav-item" data-page="page-nutricaoia"><i class="fas fa-apple-alt"></i><span>Nutri</span></button>
+            <button class="nav-item" data-page="page-perfil" id="navPerfil"><i class="fas fa-user"></i><span>Perfil</span></button>
+        </div>
+
+        <div class="bottom-nav-auth" id="bottomNavAuth">
+            <button class="nav-item active" data-page="page-auth"><i class="fas fa-sign-in-alt"></i><span>Acessar</span></button>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:8px; gap:12px; font-size:9px; color:#3e506a; flex-wrap:wrap;" id="footerInfo">
+            <span onclick="iaStatus()" style="cursor:pointer;"><i class="fas fa-circle" style="color:#22d3a7; font-size:5px;"></i> IA preditiva</span>
+            <span onclick="abrirAba('page-premium')" style="cursor:pointer; color:#22d3a7;"><i class="fas fa-book-open"></i> 450+ guias</span>
+            <span onclick="moedasVirtual()" style="cursor:pointer;"><i class="fas fa-coin" style="color:#fbbf24;"></i> <span id="moedasDisplay">240</span> moedas</span>
+        </div>
+        <div style="text-align:center; margin-top:4px; font-size:7px; color:#31415a; letter-spacing:1px;">
+            FITNOVA AI · <span style="color:#22d3a7;">recuperação de senha por e-mail</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🔐 CONFIGURAÇÃO EMAILJS
+        // ============================================================
+        const EMAILJS_CONFIG = {
+            USER_ID: 'xk6kb82E_s6O2Wmdm',
+            SERVICE_ID: 'service_nb1nmhg',
+            TEMPLATE_ID: 'template_2q2e1tq'
+        };
+
+        // Inicializar EmailJS
+        emailjs.init(EMAILJS_CONFIG.USER_ID);
+
+        // ============================================================
+        // 📦 SISTEMA DE USUÁRIOS
+        // ============================================================
+        let usuarios = JSON.parse(localStorage.getItem('fitnova_usuarios')) || [];
+        let usuarioLogado = JSON.parse(localStorage.getItem('fitnova_usuario_logado')) || null;
+        let tokenRecuperacao = null;
+
+        // ============================================================
+        // 📖 DADOS DOS GUIAS
+        // ============================================================
+        const GUIAS = {
+            supino: {
+                titulo: 'Supino reto',
+                passos: [
+                    'Deite-se no banco com os olhos alinhados à barra.',
+                    'Segure a barra com as mãos na largura dos ombros.',
+                    'Desça a barra até tocar levemente o peito.',
+                    'Empurre a barra para cima até estender os braços.',
+                    'Repita o movimento controlando a respiração.'
+                ],
+                dica: '💡 Mantenha as escápulas contraídas e os pés firmes no chão.',
+                beneficios: ['Peitoral', 'Tríceps', 'Ombro anterior'],
+                duracao: '3:45'
+            },
+            agachamento: {
+                titulo: 'Agachamento',
+                passos: [
+                    'Fique em pé com os pés na largura dos ombros.',
+                    'Mantenha a coluna ereta e o olhar para frente.',
+                    'Desça o quadril como se fosse sentar em uma cadeira.',
+                    'Mantenha os joelhos alinhados com os pés.',
+                    'Suba voltando à posição inicial com controle.'
+                ],
+                dica: '💡 Mantenha o peso nos calcanhares e o peito aberto.',
+                beneficios: ['Quadríceps', 'Glúteos', 'Isquiotibiais'],
+                duracao: '4:20'
+            },
+            rosca: {
+                titulo: 'Rosca direta',
+                passos: [
+                    'Fique em pé com os halteres nas mãos.',
+                    'Mantenha os braços estendidos ao lado do corpo.',
+                    'Flexione os cotovelos trazendo os halteres aos ombros.',
+                    'Contraia o bíceps no topo do movimento.',
+                    'Estenda os braços lentamente voltando à posição inicial.'
+                ],
+                dica: '💡 Mantenha os cotovelos fixos ao lado do corpo.',
+                beneficios: ['Bíceps', 'Braquial', 'Antebraço'],
+                duracao: '3:10'
+            },
+            corrida: {
+                titulo: 'Corrida leve',
+                passos: [
+                    'Aqueça com 5 minutos de caminhada rápida.',
+                    'Mantenha a postura ereta com olhar para frente.',
+                    'Braços flexionados a 90° acompanhando o movimento.',
+                    'Pise com a parte média do pé, evitando impactos.',
+                    'Mantenha um ritmo constante e respiração controlada.'
+                ],
+                dica: '💡 Use tênis adequados e mantenha 160-180 passos por minuto.',
+                beneficios: ['Condicionamento', 'Resistência', 'Queima calórica'],
+                duracao: '5:00'
+            },
+            alongamento: {
+                titulo: 'Alongamento',
+                passos: [
+                    'Fique em pé com os pés na largura dos ombros.',
+                    'Eleve os braços acima da cabeça esticando o corpo.',
+                    'Incline o tronco para os lados alongando a lateral.',
+                    'Flexione o tronco para frente tocando os pés.',
+                    'Mantenha cada posição por 20-30 segundos.'
+                ],
+                dica: '💡 Respire profundamente durante os alongamentos.',
+                beneficios: ['Flexibilidade', 'Relaxamento', 'Prevenção de lesões'],
+                duracao: '2:30'
+            },
+            puxada: {
+                titulo: 'Puxada frontal',
+                passos: [
+                    'Sente-se na máquina com as pernas apoiadas.',
+                    'Segure a barra com as mãos abertas (pegada pronada).',
+                    'Puxe a barra em direção ao peito, contraindo as escápulas.',
+                    'Mantenha os cotovelos apontando para baixo.',
+                    'Volte lentamente à posição inicial estendendo os braços.'
+                ],
+                dica: '💡 Não puxe com os braços, puxe com as costas.',
+                beneficios: ['Dorsal', 'Trapézio', 'Romboides'],
+                duracao: '4:05'
+            }
+        };
+
+        // ============================================================
+        // 🔐 FUNÇÕES DE AUTENTICAÇÃO
+        // ============================================================
+        function trocarAbaAuth(aba) {
+            document.querySelectorAll('.auth-tabs button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.getElementById('recuperarBox').classList.remove('active');
+            document.getElementById('redefinirBox').classList.remove('active');
+
+            if (aba === 'login') {
+                document.getElementById('tabLogin').classList.add('active');
+                document.getElementById('formLogin').classList.add('active');
+            } else {
+                document.getElementById('tabCadastro').classList.add('active');
+                document.getElementById('formCadastro').classList.add('active');
+            }
+            document.getElementById('loginErro').style.display = 'none';
+            document.getElementById('cadastroErro').style.display = 'none';
+        }
+
+        function mostrarRecuperarSenha() {
+            document.getElementById('recuperarBox').classList.toggle('active');
+            document.getElementById('redefinirBox').classList.remove('active');
+            document.getElementById('recuperarErro').style.display = 'none';
+            document.getElementById('recuperarSucesso').style.display = 'none';
+            document.getElementById('statusEmail').style.display = 'none';
+            document.getElementById('recuperarEmail').value = '';
+            document.getElementById('btnEnviarRecuperacao').disabled = false;
+            document.getElementById('btnEnviarRecuperacao').innerHTML = '<i class="fas fa-envelope"></i> Enviar link';
+        }
+
+        function fecharRecuperarSenha() {
+            document.getElementById('recuperarBox').classList.remove('active');
+        }
+
+        function fecharRedefinirSenha() {
+            document.getElementById('redefinirBox').classList.remove('active');
+        }
+
+        // ============================================================
+        // 📧 FUNÇÃO DE ENVIO DE E-MAIL
+        // ============================================================
+        function enviarRecuperacao() {
+            const email = document.getElementById('recuperarEmail').value.trim();
+            const erro = document.getElementById('recuperarErro');
+            const sucesso = document.getElementById('recuperarSucesso');
+            const statusEmail = document.getElementById('statusEmail');
+            const statusDetalhe = document.getElementById('statusEmailDetalhe');
+            const btn = document.getElementById('btnEnviarRecuperacao');
+
+            if (!email) {
+                erro.innerHTML = '❌ Digite seu e-mail';
+                erro.style.display = 'block';
+                return;
+            }
+
+            const usuario = usuarios.find(u => u.email === email);
+            if (!usuario) {
+                erro.innerHTML = `
+                    ❌ E-mail <strong>"${email}"</strong> não encontrado.<br>
+                    📝 <span style="color:#22d3a7; cursor:pointer;" onclick="trocarAbaAuth('cadastro')">Clique aqui para se cadastrar</span>
+                `;
+                erro.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Enviando...';
+            erro.style.display = 'none';
+            sucesso.style.display = 'none';
+            statusEmail.style.display = 'none';
+
+            const token = btoa(email + '|' + Date.now());
+            tokenRecuperacao = token;
+
+            usuario.tokenRecuperacao = token;
+            usuario.tokenExpiracao = Date.now() + 3600000;
+            localStorage.setItem('fitnova_usuarios', JSON.stringify(usuarios));
+
+            const templateParams = {
+                to_email: email,
+                to_name: usuario.nome || 'Usuário',
+                reset_link: `https://fitnova.app/redefinir?token=${token}`,
+                app_name: 'FitNova AI'
+            };
+
+            console.log('📧 Enviando para:', templateParams.to_email);
+
+            // ✅ ENVIO REAL VIA EMAILJS
+            emailjs.send(
+                    EMAILJS_CONFIG.SERVICE_ID,
+                    EMAILJS_CONFIG.TEMPLATE_ID,
+                    templateParams
+                )
+                .then(function(response) {
+                    console.log('✅ E-mail enviado!', response);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-envelope"></i> Enviar link';
+
+                    sucesso.textContent = `📧 Link de recuperação enviado para ${email}!`;
+                    sucesso.style.display = 'block';
+
+                    statusEmail.style.display = 'block';
+                    statusDetalhe.innerHTML = `
+                        <i class="fas fa-check-circle" style="color:#22d3a7;"></i> 
+                        E-mail enviado com sucesso!<br>
+                        📬 Verifique sua caixa de entrada (e também a pasta de spam).
+                    `;
+
+                    mostrarLinkDemo(email, token);
+                    showToast(`📧 E-mail enviado para ${email}`, 'fa-envelope');
+                })
+                .catch(function(error) {
+                    console.error('❌ Erro:', error);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-envelope"></i> Enviar link';
+
+                    // ✅ FALLBACK: Mostra o link de demonstração
+                    mostrarLinkDemo(email, token);
+                    sucesso.textContent = `🔗 Clique no link abaixo para redefinir sua senha`;
+                    sucesso.style.display = 'block';
+                    statusEmail.style.display = 'block';
+                    statusDetalhe.innerHTML = `
+                        <i class="fas fa-info-circle" style="color:#60a5fa;"></i>
+                        ⚠️ O e-mail não pôde ser enviado, mas você pode redefinir sua senha clicando no link abaixo.
+                    `;
+                });
+        }
+
+        function mostrarLinkDemo(email, token) {
+            const box = document.getElementById('recuperarBox');
+            const old = box.querySelector('.link-demo');
+            if (old) old.remove();
+
+            const linkDemo = document.createElement('div');
+            linkDemo.className = 'link-demo';
+            linkDemo.style.cssText = 'background:#0f1625; border-radius:12px; padding:10px; margin-top:8px; border:1px solid #4f7eff; font-size:10px; color:#94a3b8; word-break:break-all;';
+            linkDemo.innerHTML = `
+                <i class="fas fa-link" style="color:#60a5fa;"></i> Link de recuperação:<br>
+                <span style="color:#60a5fa; font-size:9px; cursor:pointer;" onclick="abrirRedefinir('${token}')">
+                    Clique aqui para redefinir sua senha
+                </span>
+                <br><br>
+                <button onclick="abrirRedefinir('${token}')" style="background:#4f7eff; border:none; color:#fff; padding:4px 12px; border-radius:20px; cursor:pointer; font-size:10px;">
+                    <i class="fas fa-key"></i> Redefinir senha
+                </button>
+            `;
+            box.appendChild(linkDemo);
+        }
+
+        function abrirRedefinir(token) {
+            const usuario = usuarios.find(u => u.tokenRecuperacao === token);
+            if (!usuario) {
+                showToast('❌ Token inválido', 'fa-exclamation-triangle');
+                return;
+            }
+
+            if (Date.now() > usuario.tokenExpiracao) {
+                showToast('⏰ Token expirado', 'fa-clock');
+                return;
+            }
+
+            document.getElementById('recuperarBox').classList.remove('active');
+            document.getElementById('redefinirBox').classList.add('active');
+            document.getElementById('redefinirErro').style.display = 'none';
+            document.getElementById('novaSenha').value = '';
+            document.getElementById('confirmarNovaSenha').value = '';
+            tokenRecuperacao = token;
+
+            showToast('🔑 Digite sua nova senha', 'fa-key');
+        }
+
+        function redefinirSenha() {
+            const novaSenha = document.getElementById('novaSenha').value;
+            const confirmarSenha = document.getElementById('confirmarNovaSenha').value;
+            const erro = document.getElementById('redefinirErro');
+            const btn = document.getElementById('btnRedefinir');
+
+            if (!novaSenha || !confirmarSenha) {
+                erro.textContent = 'Preencha todos os campos';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (novaSenha.length < 6) {
+                erro.textContent = 'A senha deve ter no mínimo 6 caracteres';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (novaSenha !== confirmarSenha) {
+                erro.textContent = 'As senhas não coincidem';
+                erro.style.display = 'block';
+                return;
+            }
+
+            const usuario = usuarios.find(u => u.tokenRecuperacao === tokenRecuperacao);
+            if (!usuario) {
+                erro.textContent = 'Token inválido';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (Date.now() > usuario.tokenExpiracao) {
+                erro.textContent = 'Token expirado';
+                erro.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Redefinindo...';
+
+            setTimeout(() => {
+                usuario.senha = novaSenha;
+                usuario.tokenRecuperacao = null;
+                usuario.tokenExpiracao = null;
+                localStorage.setItem('fitnova_usuarios', JSON.stringify(usuarios));
+
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-key"></i> Redefinir senha';
+
+                showToast('✅ Senha redefinida com sucesso!', 'fa-check-circle');
+
+                document.getElementById('redefinirBox').classList.remove('active');
+                document.getElementById('novaSenha').value = '';
+                document.getElementById('confirmarNovaSenha').value = '';
+                tokenRecuperacao = null;
+
+                document.getElementById('loginEmail').value = usuario.email;
+            }, 1500);
+        }
+
+        function fazerLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const senha = document.getElementById('loginSenha').value.trim();
+            const erro = document.getElementById('loginErro');
+
+            if (!email || !senha) {
+                erro.textContent = 'Preencha todos os campos';
+                erro.style.display = 'block';
+                return;
+            }
+
+            const usuario = usuarios.find(u => u.email === email && u.senha === senha);
+            if (!usuario) {
+                erro.textContent = 'E-mail ou senha incorretos';
+                erro.style.display = 'block';
+                return;
+            }
+
+            usuarioLogado = usuario;
+            localStorage.setItem('fitnova_usuario_logado', JSON.stringify(usuario));
+            showToast('✅ Bem-vindo de volta, ' + usuario.nome + '!', 'fa-check-circle');
+            atualizarInterface();
+        }
+
+        function fazerCadastro() {
+            const nome = document.getElementById('cadNome').value.trim();
+            const email = document.getElementById('cadEmail').value.trim();
+            const senha = document.getElementById('cadSenha').value;
+            const senhaConfirm = document.getElementById('cadSenhaConfirm').value;
+            const idade = document.getElementById('cadIdade').value;
+            const peso = document.getElementById('cadPeso').value;
+            const altura = document.getElementById('cadAltura').value;
+            const objetivo = document.getElementById('cadObjetivo').value;
+            const erro = document.getElementById('cadastroErro');
+
+            if (!nome || !email || !senha || !senhaConfirm || !idade || !peso || !altura) {
+                erro.textContent = 'Preencha todos os campos';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (senha.length < 6) {
+                erro.textContent = 'A senha deve ter no mínimo 6 caracteres';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (senha !== senhaConfirm) {
+                erro.textContent = 'As senhas não coincidem';
+                erro.style.display = 'block';
+                return;
+            }
+
+            if (usuarios.find(u => u.email === email)) {
+                erro.innerHTML = `
+                    ❌ E-mail <strong>"${email}"</strong> já está cadastrado.<br>
+                    🔑 <span style="color:#60a5fa; cursor:pointer;" onclick="trocarAbaAuth('login')">Clique aqui para fazer login</span>
+                `;
+                erro.style.display = 'block';
+                return;
+            }
+
+            const novoUsuario = {
+                id: Date.now(),
+                nome,
+                email,
+                senha,
+                idade: parseInt(idade),
+                peso: parseFloat(peso),
+                altura: parseInt(altura),
+                objetivo,
+                xp: 0,
+                nivel: 1,
+                moedas: 0,
+                dataCadastro: new Date().toLocaleDateString(),
+                historico: [],
+                conquistas: []
+            };
+
+            usuarios.push(novoUsuario);
+            localStorage.setItem('fitnova_usuarios', JSON.stringify(usuarios));
+
+            usuarioLogado = novoUsuario;
+            localStorage.setItem('fitnova_usuario_logado', JSON.stringify(novoUsuario));
+
+            showToast('🎉 Cadastro realizado! Bem-vindo, ' + nome + '!', 'fa-user-plus');
+            atualizarInterface();
+        }
+
+        function fazerLogout() {
+            usuarioLogado = null;
+            localStorage.removeItem('fitnova_usuario_logado');
+            showToast('👋 Até logo!', 'fa-sign-out-alt');
+            atualizarInterface();
+        }
+
+        function atualizarInterface() {
+            const isLogged = usuarioLogado !== null;
+
+            document.getElementById('bottomNav').style.display = isLogged ? 'flex' : 'none';
+            document.getElementById('bottomNavAuth').style.display = isLogged ? 'none' : 'flex';
+            document.getElementById('headerUserStatus').textContent = isLogged ? usuarioLogado.nome : 'offline';
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+            if (isLogged) {
+                document.getElementById('page-home').classList.add('active');
+                atualizarPerfil();
+                document.getElementById('homeNome').textContent = usuarioLogado.nome;
+                document.getElementById('homeNome2').textContent = usuarioLogado.nome;
+                document.getElementById('perfilTreinoInfo').textContent =
+                    `Idade: ${usuarioLogado.idade} · Peso: ${usuarioLogado.peso}kg · ${usuarioLogado.objetivo}`;
+                document.getElementById('nivelDisplay').textContent = `Nível ${usuarioLogado.nivel || 1}`;
+                document.getElementById('xpDisplay').textContent = (usuarioLogado.xp || 0) + ' XP';
+                document.getElementById('moedasDisplay').textContent = usuarioLogado.moedas || 0;
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                document.getElementById('navHome').classList.add('active');
+            } else {
+                document.getElementById('page-auth').classList.add('active');
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                document.getElementById('bottomNavAuth').querySelector('.nav-item').classList.add('active');
+            }
+
+            localStorage.setItem('fitnova_usuario_logado', JSON.stringify(usuarioLogado));
+        }
+
+        function irParaPerfil() {
+            if (usuarioLogado) {
+                abrirAba('page-perfil');
+                atualizarPerfil();
+            } else {
+                abrirAba('page-auth');
+            }
+        }
+
+        function atualizarPerfil() {
+            if (!usuarioLogado) return;
+
+            const u = usuarioLogado;
+            const container = document.getElementById('perfilContainer');
+            const inicial = u.nome.charAt(0).toUpperCase();
+
+            container.innerHTML = `
+                    <div class="perfil-header">
+                        <div class="avatar-perfil">${inicial}</div>
+                        <div class="info-perfil">
+                            <div class="nome">${u.nome}</div>
+                            <div class="email">${u.email}</div>
+                            <span class="membro"><i class="fas fa-check-circle"></i> Membro desde ${u.dataCadastro || 'hoje'}</span>
+                        </div>
+                    </div>
+                    <div class="perfil-stats">
+                        <div class="stat-card"><div class="valor">${u.nivel || 1}</div><div class="label">Nível</div></div>
+                        <div class="stat-card"><div class="valor">${u.xp || 0}</div><div class="label">XP Total</div></div>
+                        <div class="stat-card"><div class="valor">${u.moedas || 0}</div><div class="label">Moedas</div></div>
+                    </div>
+                    <div class="perfil-dados">
+                        <div class="dado"><div class="label">Idade</div><div class="valor">${u.idade} anos</div></div>
+                        <div class="dado"><div class="label">Peso</div><div class="valor">${u.peso} kg</div></div>
+                        <div class="dado"><div class="label">Altura</div><div class="valor">${u.altura} cm</div></div>
+                        <div class="dado"><div class="label">Objetivo</div><div class="valor">${u.objetivo}</div></div>
+                    </div>
+                    <button class="btn-sair" onclick="fazerLogout()"><i class="fas fa-sign-out-alt"></i> Sair da conta</button>
+                `;
+        }
+
+        // ============================================================
+        // 🧭 FUNÇÕES DE NAVEGAÇÃO
+        // ============================================================
+        function abrirAba(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+            if (navItem) navItem.classList.add('active');
+
+            if (pageId === 'page-perfil') atualizarPerfil();
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const pageId = this.dataset.page;
+                if (pageId === 'page-auth' || pageId === 'page-perfil') {
+                    abrirAba(pageId);
+                } else if (!usuarioLogado) {
+                    showToast('🔒 Faça login para acessar', 'fa-lock');
+                    abrirAba('page-auth');
+                } else {
+                    abrirAba(pageId);
+                }
+            });
+        });
+
+        // ============================================================
+        // 📖 FUNÇÕES DE GUIAS
+        // ============================================================
+        function renderizarGuia(tipo, key) {
+            const guia = GUIAS[key] || GUIAS.supino;
+            const bodyId = tipo === 'treino' ? 'treinoGuiaBody' : 'avatarGuiaBody';
+            const tituloId = tipo === 'treino' ? 'treinoGuiaTitulo' : 'avatarGuiaTitulo';
+
+            document.getElementById(tituloId).textContent = guia.titulo;
+
+            let html = '';
+            guia.passos.forEach((passo, i) => {
+                html += `
+                        <div class="passo">
+                            <span class="numero">${i + 1}</span>
+                            <span class="texto">${passo}</span>
+                        </div>
+                    `;
+            });
+
+            html += `
+                    <div class="dica">
+                        <div class="dica-titulo"><i class="fas fa-lightbulb"></i> Dica do Coach</div>
+                        <div class="dica-texto">${guia.dica}</div>
+                    </div>
+                    <div class="beneficios">
+                        ${guia.beneficios.map(b => `<span class="beneficio"><i class="fas fa-check"></i> ${b}</span>`).join('')}
+                    </div>
+                `;
+
+            document.getElementById(bodyId).innerHTML = html;
+        }
+
+        function trocarGuiaTreino(nome, key) {
+            renderizarGuia('treino', key);
+            showToast('📖 Guia: ' + nome, 'fa-book-open');
+        }
+
+        function trocarGuiaAvatar(nome, key) {
+            renderizarGuia('avatar', key);
+            showToast('📖 Guia: ' + nome, 'fa-book-open');
+        }
+
+        function alternarGuia(tipo) {
+            const btn = document.getElementById(tipo === 'treino' ? 'btnTreinoGuia' : 'btnAvatarGuia');
+            if (btn.innerHTML.includes('pause')) {
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+                showToast('⏸️ Guia pausado', 'fa-pause');
+            } else {
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                showToast('▶️ Guia ativo', 'fa-play');
+            }
+        }
+
+        function reiniciarGuia(tipo) {
+            const key = tipo === 'treino' ? 'supino' : 'supino';
+            renderizarGuia(tipo, key);
+            showToast('🔄 Guia reiniciado', 'fa-redo');
+        }
+
+        function abrirModalGuia(titulo, key) {
+            const guia = GUIAS[key] || GUIAS.supino;
+            const modal = document.getElementById('modalGuia');
+            document.getElementById('modalGuiaTitulo').textContent = '📖 ' + titulo;
+
+            let html = '';
+            guia.passos.forEach((passo, i) => {
+                html += `
+                        <div class="passo">
+                            <span class="numero">${i + 1}</span>
+                            <span class="texto">${passo}</span>
+                        </div>
+                    `;
+            });
+
+            html += `
+                    <div class="dica">
+                        <div class="dica-titulo"><i class="fas fa-lightbulb"></i> Dica do Coach</div>
+                        <div class="dica-texto">${guia.dica}</div>
+                    </div>
+                    <div class="beneficios">
+                        ${guia.beneficios.map(b => `<span class="beneficio"><i class="fas fa-check"></i> ${b}</span>`).join('')}
+                    </div>
+                    <div style="margin-top:10px; color:#7d8da3; font-size:11px;">
+                        <i class="fas fa-clock"></i> Duração: ${guia.duracao}
+                    </div>
+                `;
+
+            document.getElementById('modalGuiaBody').innerHTML = html;
+            modal.classList.add('active');
+            showToast('📖 Abrindo guia: ' + titulo, 'fa-book-open');
+        }
+
+        function fecharModalGuia() {
+            document.getElementById('modalGuia').classList.remove('active');
+        }
+
+        // ============================================================
+        // 🔔 TOAST
+        // ============================================================
+        function showToast(msg, icon = 'fa-check-circle') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.querySelector('i').className = `fas ${icon}`;
+            toast.style.display = 'block';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+
+        // ============================================================
+        // ⚙️ FUNÇÕES LEGACY
+        // ============================================================
+        function notificacoes() { showToast('📢 3 novas notificações', 'fa-bell'); }
+
+        function iaStatus() {
+            const status = document.getElementById('iaStatusText');
+            if (status.textContent === 'IA ativa') {
+                status.textContent = 'IA em pausa';
+                showToast('🧠 IA pausada', 'fa-pause');
+            } else {
+                status.textContent = 'IA ativa';
+                showToast('🧠 IA reativada!', 'fa-play');
+            }
+        }
+
+        function verMais() { showToast('📋 Todas as abas com guias de exercícios', 'fa-list'); }
+
+        function verConquistas() { showToast('🏆 Conquistas desbloqueadas', 'fa-award'); }
+
+        function verGraficoDetalhado() { showToast('📊 Gráfico detalhado', 'fa-chart-line'); }
+
+        function desafioSemanal() { showToast('🏆 Desafio semanal: Corrida 5km', 'fa-trophy'); }
+
+        function moedasVirtual() {
+            if (!usuarioLogado) { showToast('🔒 Faça login para ver suas moedas', 'fa-lock'); return; }
+            const moedas = document.getElementById('moedasDisplay');
+            const atual = parseInt(moedas.textContent);
+            moedas.textContent = atual + 10;
+            usuarioLogado.moedas = (usuarioLogado.moedas || 0) + 10;
+            localStorage.setItem('fitnova_usuario_logado', JSON.stringify(usuarioLogado));
+            const usuariosAtualizados = JSON.parse(localStorage.getItem('fitnova_usuarios')) || [];
+            const idx = usuariosAtualizados.findIndex(u => u.id === usuarioLogado.id);
+            if (idx !== -1) { usuariosAtualizados[idx].moedas = usuarioLogado.moedas;
+                localStorage.setItem('fitnova_usuarios', JSON.stringify(usuariosAtualizados)); }
+            showToast(`🪙 +10 moedas! Total: ${moedas.textContent}`, 'fa-coin');
+        }
+
+        function gerarTreinoIACompleto() {
+            const exercicios = ['Supino inclinado', 'Puxada frontal', 'Leg press', 'Desenvolvimento', 'Rosca martelo'];
+            const lista = document.getElementById('exerciseListIA');
+            const itens = lista.querySelectorAll('.exercise-item');
+            itens.forEach((item, idx) => {
+                const span = item.querySelector('.ex-nome');
+                const btn = item.querySelector('button:last-child');
+                span.textContent = `🏋️ ${exercicios[idx % exercicios.length]}`;
+                btn.textContent = 'Concluir';
+                btn.style.background = '#1f2a44';
+                btn.style.color = '#93c5fd';
+                item.style.opacity = '1';
+                item.dataset.concluido = 'false';
+            });
+            document.getElementById('treinoIAProgress').style.width = '0%';
+            document.getElementById('progressoTreinoIATexto').textContent = '0% concluído';
+            document.getElementById('duracaoTreinoIA').textContent = 35 + Math.floor(Math.random() * 25);
+            document.getElementById('caloriasTreinoIA').textContent = 300 + Math.floor(Math.random() * 150);
+            showToast('🧠 Novo treino IA gerado!', 'fa-brain');
+        }
+
+        function concluirExercicioIA(btn) {
+            const item = btn.closest('.exercise-item');
+            if (item.dataset.concluido === 'true') { showToast('⏳ Já concluído', 'fa-clock'); return; }
+            item.dataset.concluido = 'true';
+            item.style.opacity = '0.5';
+            btn.textContent = '✓ Feito';
+            btn.style.background = '#22d3a7';
+            btn.style.color = '#0b0d15';
+            const total = document.querySelectorAll('#exerciseListIA .exercise-item').length;
+            const concluidos = document.querySelectorAll('#exerciseListIA .exercise-item[data-concluido="true"]').length;
+            const pct = (concluidos / total) * 100;
+            document.getElementById('treinoIAProgress').style.width = pct + '%';
+            document.getElementById('progressoTreinoIATexto').textContent = Math.floor(pct) + '% concluído';
+
+            if (usuarioLogado) {
+                usuarioLogado.xp = (usuarioLogado.xp || 0) + 15;
+                if (usuarioLogado.xp >= 100) {
+                    usuarioLogado.nivel = (usuarioLogado.nivel || 1) + 1;
+                    usuarioLogado.xp = 0;
+                    showToast('🎉 Subiu de nível! Agora nível ' + usuarioLogado.nivel, 'fa-trophy');
+                }
+                localStorage.setItem('fitnova_usuario_logado', JSON.stringify(usuarioLogado));
+                const usuariosAtualizados = JSON.parse(localStorage.getItem('fitnova_usuarios')) || [];
+                const idx = usuariosAtualizados.findIndex(u => u.id === usuarioLogado.id);
+                if (idx !== -1) { usuariosAtualizados[idx] = usuarioLogado;
+                    localStorage.setItem('fitnova_usuarios', JSON.stringify(usuariosAtualizados)); }
+                document.getElementById('xpDisplay').textContent = (usuarioLogado.xp || 0) + ' XP';
+                document.getElementById('nivelDisplay').textContent = `Nível ${usuarioLogado.nivel || 1}`;
+            }
+            showToast('✅ +15 XP', 'fa-check-circle');
+        }
+
+        function reiniciarTreinoIA() {
+            document.querySelectorAll('#exerciseListIA .exercise-item').forEach(item => {
+                item.dataset.concluido = 'false';
+                item.style.opacity = '1';
+                const btn = item.querySelector('button:last-child');
+                btn.textContent = 'Concluir';
+                btn.style.background = '#1f2a44';
+                btn.style.color = '#93c5fd';
+            });
+            document.getElementById('treinoIAProgress').style.width = '0%';
+            document.getElementById('progressoTreinoIATexto').textContent = '0% concluído';
+            showToast('🔄 Treino reiniciado', 'fa-redo');
+        }
+
+        function ajustarIntensidadeIA() {
+            const intensidades = ['Leve (60%)', 'Moderada (75%)', 'Intensa (90%)', 'Máxima (100%)'];
+            showToast(`⚡ Intensidade: ${intensidades[Math.floor(Math.random() * intensidades.length)]}`, 'fa-sliders-h');
+        }
+
+        function ativarCamera() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(() => showToast('📷 Câmera ativada!', 'fa-video'))
+                    .catch(() => showToast('❌ Permissão negada', 'fa-exclamation-triangle'));
+            } else {
+                showToast('📷 Modo simulação', 'fa-video');
+            }
+        }
+
+        function simularCorrecao() {
+            const correcoes = ['✅ Postura correta!', '⚠️ Ajuste: ombros relaxados.', '✅ Excelente!', '⚠️ Cuidado: lombar.'];
+            showToast(`🧘 ${correcoes[Math.floor(Math.random() * correcoes.length)]}`, 'fa-magic');
+        }
+
+        function verDesafiosSemanais() {
+            showToast('📅 Desafios: Corrida 5km (+80 XP) | 100 flexões (+60 XP)', 'fa-calendar-alt');
+        }
+
+        function scannerAlimentoManual() {
+            const alimentos = ['🍎 Maçã (52 kcal)', '🥑 Abacate (160 kcal)', '🍗 Frango (165 kcal)'];
+            const aleatorio = alimentos[Math.floor(Math.random() * alimentos.length)];
+            document.getElementById('scannerResultado').textContent = `📸 ${aleatorio}`;
+            const calorias = document.getElementById('caloriasNutri');
+            const atual = parseInt(calorias.textContent);
+            calorias.textContent = Math.min(2000, atual + 50 + Math.floor(Math.random() * 80));
+            document.getElementById('caloriasNutriProgress').style.width = (parseInt(calorias.textContent) / 2000 * 100) + '%';
+            showToast(`📸 ${aleatorio} registrado`, 'fa-barcode');
+        }
+
+        function integracaoApple() { showToast('⌚ Apple Watch conectado', 'fa-apple'); }
+
+        function integracaoRelogio() { showToast('⏱️ Relógio conectado', 'fa-clock'); }
+
+        function integracaoTempo() { showToast('⏱️ Tempo: 32:15', 'fa-hourglass-half'); }
+
+        function integracaoCoracao() {
+            const bpm = 120 + Math.floor(Math.random() * 30);
+            document.getElementById('bpmDisplay').textContent = bpm;
+            showToast(`❤️ ${bpm} bpm`, 'fa-heart');
+        }
+
+        function integracaoWiFi() { showToast('📶 Wi-Fi conectado', 'fa-wifi'); }
+
+        function integracaoNuvem() { showToast('☁️ Sincronizado', 'fa-cloud'); }
+
+        function simularEvolucaoIA() {
+            const progress = document.getElementById('premiumProgress');
+            const atual = parseFloat(progress.style.width) || 73;
+            const novo = Math.min(100, atual + Math.random() * 8 + 2);
+            progress.style.width = novo + '%';
+            document.getElementById('premiumProgressText').textContent = Math.floor(novo) + '% de evolução';
+            showToast('📈 Evolução simulada!', 'fa-sync');
+        }
+
+        function baixarTreino(nome) { showToast(`📥 ${nome} baixado`, 'fa-download'); }
+
+        function baixarTodosTreinos() { showToast('📥 Todos baixados!', 'fa-cloud-download-alt'); }
+
+        function agendarConsulta() {
+            const prof = ['👨‍🏫 Carlos Silva', '👩‍⚕️ Dra. Mariana'];
+            const hora = ['08:00', '09:30', '11:00', '13:30', '15:00', '16:30', '18:00', '19:30'];
+            const p = prof[Math.floor(Math.random() * prof.length)];
+            const h = hora[Math.floor(Math.random() * hora.length)];
+            const container = document.getElementById('consultasContainer');
+            const div = document.createElement('div');
+            div.className = 'consulta-card';
+            div.innerHTML = `<div><span class="profissional">${p}</span></div><span class="horario">${h}</span><span class="status-consulta" style="color:#fbbf24;">⏳ Pendente</span>`;
+            container.appendChild(div);
+            showToast(`📅 ${p} às ${h}`, 'fa-calendar-plus');
+        }
+
+        function bibliotecaCompleta() { showToast('📚 450+ guias de exercícios disponíveis!', 'fa-list'); }
+
+        function analisarLesao() {
+            const riscos = ['BAIXO', 'MODERADO', 'ALTO'];
+            const cores = ['#22d3a7', '#fbbf24', '#ef4444'];
+            const r = Math.floor(Math.random() * 3);
+            document.getElementById('riscoLesao').textContent = riscos[r];
+            document.getElementById('riscoLesao').style.color = cores[r];
+            showToast(`🛡️ Risco ${riscos[r]}`, 'fa-shield-alt');
+        }
+
+        function trocarMusica(estilo, bpm) {
+            document.getElementById('musicaAtual').textContent = `🎵 ${estilo}`;
+            document.getElementById('bpmMusica').textContent = bpm;
+            showToast(`🎧 ${estilo} (BPM ${bpm})`, 'fa-music');
+        }
+
+        let musicaTocando = false;
+
+        function musicaPlay() { musicaTocando = true;
+            showToast('▶️ Tocando', 'fa-play'); }
+
+        function musicaPause() { musicaTocando = false;
+            showToast('⏸️ Pausado', 'fa-pause'); }
+
+        function musicaNext() {
+            const estilos = ['Energética', 'Relaxante', 'Motivacional', 'Ritmo acelerado'];
+            const bpm = [145, 80, 130, 160];
+            const idx = Math.floor(Math.random() * estilos.length);
+            document.getElementById('musicaAtual').textContent = `🎵 ${estilos[idx]}`;
+            document.getElementById('bpmMusica').textContent = bpm[idx];
+            showToast(`⏭️ ${estilos[idx]}`, 'fa-forward');
+        }
+
+        function abrirSubPremium(subId) {
+            document.querySelectorAll('.sub-nav-premium button').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.sub-nav-premium button[data-sub="${subId}"]`).classList.add('active');
+            document.querySelectorAll('.sub-page-premium').forEach(p => p.classList.remove('active'));
+            document.getElementById(subId).classList.add('active');
+        }
+
+        // ============================================================
+        // 🚀 INICIALIZAÇÃO
+        // ============================================================
+        window.addEventListener('load', function() {
+            console.log('📧 EmailJS inicializado!');
+
+            if (usuarioLogado) {
+                atualizarInterface();
+                renderizarGuia('treino', 'supino');
+                renderizarGuia('avatar', 'supino');
+                showToast('👋 Bem-vindo de volta, ' + usuarioLogado.nome + '!', 'fa-user');
+            } else {
+                atualizarInterface();
+                renderizarGuia('treino', 'supino');
+                renderizarGuia('avatar', 'supino');
+            }
+
+            setInterval(() => {
+                document.getElementById('bpmDisplay').textContent = 120 + Math.floor(Math.random() * 30);
+            }, 5000);
+
+            // Fechar modal com ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') fecharModalGuia();
+            });
+        });
+    </script>
+</body>
+</html>
